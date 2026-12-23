@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.5.1](https://github.com/patrykbaszak/api-skeleton/compare/1.5.0...1.5.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* removed abandoned pbaszak/extended-api-doc-bundle ([2fcea54](https://github.com/patrykbaszak/api-skeleton/commit/2fcea54bd8d78405ae797af8eea8582db37803ad))
+* restored working project generation ([f308aa7](https://github.com/patrykbaszak/api-skeleton/commit/f308aa7792cd7495c13b0d6be97df8345c04e0b6))
+
 ## [1.5.0](https://github.com/patrykbaszak/api-skeleton/compare/1.4.1...1.5.0) (2025-09-22)
 
 
