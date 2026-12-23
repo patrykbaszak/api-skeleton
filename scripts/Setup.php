@@ -19,12 +19,9 @@ $composer->description ??= 'Awesome API';
 $routes['controllers']['resource'] = '../src/';
 
 // setup nelmio
-$routes['extended_api_doc']['resource'] = '@ExtendedApiDocBundle/Resources/routes/*';
 $composer->require->{'nelmio/api-doc-bundle'} = '*';
-$composer->require->{'pbaszak/extended-api-doc-bundle'} = '*';
 $composer->extra->symfony->{'allow-contrib'} = true;
 $bundles[Nelmio\ApiDocBundle\NelmioApiDocBundle::class] = ['all' => true];
-$bundles[PBaszak\ExtendedApiDoc\ExtendedApiDocBundle::class] = ['all' => true];
 
 // setup twig (required for nelmio)
 $composer->require->{'symfony/asset'} = '^6.3';

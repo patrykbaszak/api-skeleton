@@ -13,6 +13,6 @@
     "require": {
         "php": ">=8.2",
         "ext-json": "*",
-        "symfony/yaml": "6.3.*"
+        "symfony/yaml": "^6.4"
     }
 }
