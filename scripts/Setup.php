@@ -31,6 +31,10 @@ $composer->require->{'twig/twig'} = '^3.0';
 $bundles[Symfony\Bundle\TwigBundle\TwigBundle::class] = ['all' => true];
 $bundles[Twig\Extra\TwigExtraBundle\TwigExtraBundle::class] = ['all' => true];
 
+// setup security & doctrine (required by src/Shared)
+$composer->require->{'symfony/security-core'} = '^6.4';
+$composer->require->{'doctrine/orm'} = '^3.0';
+
 // setup browser-kit
 $composer->{'require-dev'}->{'symfony/browser-kit'} = '^6.3';
 

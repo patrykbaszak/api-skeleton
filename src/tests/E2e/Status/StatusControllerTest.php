@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\E2e\Status;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-/** @group e2e */
+#[Group('e2e')]
 class StatusControllerTest extends WebTestCase
 {
     private KernelBrowser $client;
@@ -24,7 +26,7 @@ class StatusControllerTest extends WebTestCase
         parent::setUp();
     }
 
-    /** @test */
+    #[Test]
     public function shouldReturnValidResponse(): void
     {
         $this->client->request('GET', '/api/status');

@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace App\Shared\Domain\Security;
 
 use App\Shared\Domain\Identity\Uuid;
-use ReflectionClass;
-use Stringable;
 
-abstract class Actor implements Stringable
+abstract class Actor implements \Stringable
 {
     public function __construct(
         public readonly Uuid $id,
@@ -24,9 +22,9 @@ abstract class Actor implements Stringable
     {
         return implode(' ', preg_split(
             '/(?=[A-Z])/',
-            (new ReflectionClass(static::class))->getShortName(),
+            (new \ReflectionClass(static::class))->getShortName(),
             -1,
             PREG_SPLIT_NO_EMPTY
-        ));
+        ) ?: []);
     }
 }

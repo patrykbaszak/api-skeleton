@@ -6,13 +6,12 @@ namespace App\Shared\Presentation\View;
 
 use App\Shared\Application\DataTransferObject\Collection;
 use App\Shared\Application\DataTransferObject\PaginatedCollection;
-use JsonSerializable;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * @template T
  */
-final class PaginatedCollectionWithLinks implements JsonSerializable
+final class PaginatedCollectionWithLinks implements \JsonSerializable
 {
     private ?bool $isItemJsonSerializable = null;
 
@@ -101,11 +100,11 @@ final class PaginatedCollectionWithLinks implements JsonSerializable
     private function applyItemPattern(mixed $item): mixed
     {
         if (null === $this->isItemJsonSerializable) {
-            $this->isItemJsonSerializable = $item instanceof JsonSerializable && property_exists($item, 'id');
+            $this->isItemJsonSerializable = $item instanceof \JsonSerializable && property_exists($item, 'id');
         }
 
         if ($this->isItemJsonSerializable) {
-            return array_merge(['_link' => $this->itemPattern . (string) $item->id], $item->jsonSerialize());
+            return array_merge(['_link' => $this->itemPattern.(string) $item->id], $item->jsonSerialize());
         }
 
         return $item;

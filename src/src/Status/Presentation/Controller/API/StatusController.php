@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Status\Presentation\Controller\API;
 
 use App\Status\Presentation\View\Model\Status;
-use Nelmio\ApiDocBundle\Annotation\Model;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;

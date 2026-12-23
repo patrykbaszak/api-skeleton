@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\Shared\Domain\ObjectTypes;
 
+use App\Shared\Domain\Events\Event;
 use App\Shared\Domain\Identity\Uuid;
-use DateTimeImmutable;
-use JsonSerializable;
-use Stringable;
 
 /**
  * @method static create()
@@ -15,7 +13,7 @@ use Stringable;
  *
  * @SuppressWarnings("PHPMD.NumberOfChildren")
  */
-abstract class AggregateRoot implements JsonSerializable, Stringable
+abstract class AggregateRoot implements \JsonSerializable, \Stringable
 {
     /**
      * @var Event[]
@@ -24,8 +22,8 @@ abstract class AggregateRoot implements JsonSerializable, Stringable
 
     protected function __construct(
         public readonly Uuid $id,
-        public readonly DateTimeImmutable $createdAt,
-        public ?DateTimeImmutable $updatedAt = null,
+        public readonly \DateTimeImmutable $createdAt,
+        public ?\DateTimeImmutable $updatedAt = null,
     ) {
     }
 

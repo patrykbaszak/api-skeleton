@@ -14,7 +14,6 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException as SecurityAccessDeniedException;
-use Throwable;
 
 final readonly class AccessExceptionSubscriber implements EventSubscriberInterface
 {
@@ -56,7 +55,7 @@ final readonly class AccessExceptionSubscriber implements EventSubscriberInterfa
                     'exception' => $class,
                     'placement' => sprintf('%s:%d', $exception->getFile(), $exception->getLine()),
                     'trace' => $exception->getTrace(),
-                    'previous' => $exception->getPrevious() instanceof Throwable
+                    'previous' => $exception->getPrevious() instanceof \Throwable
                         ? [
                             'message' => $exception->getPrevious()->getMessage(),
                             'exception' => $exception->getPrevious()::class,

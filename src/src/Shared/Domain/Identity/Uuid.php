@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace App\Shared\Domain\Identity;
 
-use RuntimeException;
-use Stringable;
 use Symfony\Component\Uid\Uuid as SymfonyUuid;
 
 /**
  * @SuppressWarnings("PHPMD.ShortMethodName")
  */
-final readonly class Uuid implements Stringable
+final readonly class Uuid implements \Stringable
 {
     public function __construct(private string $value)
     {
@@ -52,7 +50,7 @@ final readonly class Uuid implements Stringable
     public function validate(): void
     {
         if (!SymfonyUuid::isValid($this->value)) {
-            throw new RuntimeException('Uuid is not valid.');
+            throw new \RuntimeException('Uuid is not valid.');
         }
     }
 

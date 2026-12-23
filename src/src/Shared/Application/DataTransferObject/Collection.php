@@ -4,20 +4,13 @@ declare(strict_types=1);
 
 namespace App\Shared\Application\DataTransferObject;
 
-use ArrayAccess;
-use ArrayIterator;
-use Countable;
-use IteratorAggregate;
-use JsonSerializable;
-use RuntimeException;
-
 /**
  * @template T
  *
- * @implements ArrayAccess<int, T>
- * @implements IteratorAggregate<int, T>
+ * @implements \ArrayAccess<int, T>
+ * @implements \IteratorAggregate<int, T>
  */
-class Collection implements JsonSerializable, ArrayAccess, Countable, IteratorAggregate
+class Collection implements \JsonSerializable, \ArrayAccess, \Countable, \IteratorAggregate
 {
     /**
      * @param array<T> $items
@@ -149,11 +142,11 @@ class Collection implements JsonSerializable, ArrayAccess, Countable, IteratorAg
     }
 
     /**
-     * @return ArrayIterator<int, T>
+     * @return \ArrayIterator<int, T>
      */
-    public function getIterator(): ArrayIterator
+    public function getIterator(): \ArrayIterator
     {
-        return new ArrayIterator($this->items);
+        return new \ArrayIterator($this->items);
     }
 
     /**
@@ -182,7 +175,7 @@ class Collection implements JsonSerializable, ArrayAccess, Countable, IteratorAg
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
-        throw new RuntimeException('Collection is immutable');
+        throw new \RuntimeException('Collection is immutable');
     }
 
     /**
@@ -192,6 +185,6 @@ class Collection implements JsonSerializable, ArrayAccess, Countable, IteratorAg
      */
     public function offsetUnset(mixed $offset): void
     {
-        throw new RuntimeException('Collection is immutable');
+        throw new \RuntimeException('Collection is immutable');
     }
 }
